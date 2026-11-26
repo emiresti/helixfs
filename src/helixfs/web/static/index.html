@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HelixFS — Bio-Constrained DNA Data Storage Lab</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow glow-a" aria-hidden="true"></div>
+  <div class="bg-glow glow-b" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo" aria-hidden="true">
+        <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+          <path d="M9 4 C9 12, 27 12, 27 18 C27 24, 9 24, 9 32" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M27 4 C27 12, 9 12, 9 18 C9 24, 27 24, 27 32" stroke="#2dd4bf" stroke-width="2.6" stroke-linecap="round"/>
+          <line x1="12" y1="8" x2="24" y2="8" stroke="#34d399" stroke-width="2" stroke-linecap="round"/>
+          <line x1="14" y1="13" x2="22" y2="13" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+          <line x1="14" y1="23" x2="22" y2="23" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/>
+          <line x1="12" y1="28" x2="24" y2="28" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-row">
+          <h1>HelixFS</h1>
+          <span class="version-pill">v1.0.0</span>
+        </div>
+        <p class="subtitle" data-i18n="subtitle">Bio-Constrained DNA Data Storage Codec &amp; Wet-Lab Aging Simulator</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="tech-pills">
+        <span class="tech-pill" data-i18n="pill_trit">Goldman Rotating-Trit</span>
+        <span class="tech-pill pill-teal" data-i18n="pill_hp">0 Homopolymers</span>
+        <span class="tech-pill pill-violet" data-i18n="pill_gf2">GF(2) XOR Fountain</span>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="tr">TR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECTION 1: DNA SYNTHESIS STUDIO -->
+    <section class="panel" id="studio-section">
+      <div class="panel-header">
+        <div>
+          <span class="step-badge">01</span>
+          <h2 data-i18n="studio_title">DNA Oligo Synthesis Studio</h2>
+          <p class="panel-desc" data-i18n="studio_desc">
+            Encode UTF-8 text or bioinformatics records into wet-lab synthesizable, homopolymer-free oligonucleotide pools with biological nonce screening.
+          </p>
+        </div>
+        <div class="header-buttons">
+          <button type="button" class="btn btn-secondary" id="btn-download-fasta" disabled>
+            <span data-i18n="btn_download_fasta">Download FASTA</span>
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-encode">
+            <span data-i18n="btn_encode">Synthesize DNA Pool</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="studio-controls">
+        <div class="payload-box">
+          <div class="label-row">
+            <label for="payload-input" data-i18n="payload_label">Digital Payload (Text / JSON / UTF-8)</label>
+            <span class="byte-counter" id="byte-counter">0 B</span>
+          </div>
+          <textarea id="payload-input" rows="4" spellcheck="false"></textarea>
+          <div class="preset-bar">
+            <span class="preset-caption" data-i18n="presets_label">Bio Presets:</span>
+            <div class="preset-chips" id="preset-chips"></div>
+          </div>
+        </div>
+
+        <div class="params-box">
+          <div class="control-group">
+            <div class="control-header">
+              <label for="redundancy-slider" data-i18n="redundancy_label">XOR Parity Redundancy</label>
+              <span class="value-badge" id="redundancy-value">50%</span>
+            </div>
+            <input type="range" id="redundancy-slider" min="20" max="100" step="5" value="50" />
+            <div class="range-ticks"><span>20%</span><span>50%</span><span>100%</span></div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-header">
+              <label data-i18n="chunk_label">Droplet Payload Size</label>
+              <span class="value-badge" id="chunk-value">16 B</span>
+            </div>
+            <div class="segmented" id="chunk-selector">
+              <button type="button" class="seg-btn" data-chunk="12">12 B</button>
+              <button type="button" class="seg-btn active" data-chunk="16">16 B</button>
+              <button type="button" class="seg-btn" data-chunk="24">24 B</button>
+            </div>
+          </div>
+
+          <div class="base-legend">
+            <span class="legend-title" data-i18n="base_legend">Nucleotide Code:</span>
+            <span class="nt-chip nt-A">A</span>
+            <span class="nt-chip nt-T">T</span>
+            <span class="nt-chip nt-G">G</span>
+            <span class="nt-chip nt-C">C</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENCODER KPI ROW -->
+      <div class="kpi-grid kpi-5">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpi_oligos">Synthesized Oligos</span>
+          <strong class="kpi-val" id="kpi-oligos">—</strong>
+          <span class="kpi-sub" id="kpi-oligos-sub">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpi_density">Coding Density</span>
+          <strong class="kpi-val" id="kpi-density">—</strong>
+          <span class="kpi-sub" id="kpi-density-sub">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpi_gc">Mean GC Content</span>
+          <strong class="kpi-val" id="kpi-gc">—</strong>
+          <span class="kpi-sub" id="kpi-gc-sub">40–60% ideal</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpi_hp">Max Homopolymer</span>
+          <strong class="kpi-val accent-emerald" id="kpi-hp">—</strong>
+          <span class="kpi-sub" id="kpi-hp-sub" data-i18n="kpi_hp_sub">Zero repeats in body</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpi_score">Synthesis Readiness</span>
+          <strong class="kpi-val accent-teal" id="kpi-score">—</strong>
+          <span class="kpi-sub" id="kpi-score-sub">—</span>
+        </div>
+      </div>
+
+      <!-- OLIGO POOL CANVAS VISUALIZER -->
+      <div class="canvas-card">
+        <div class="canvas-topbar">
+          <div>
+            <h3 data-i18n="pool_viz_title">Synthesized DNA Oligo Pool Visualizer</h3>
+            <p class="canvas-hint" data-i18n="pool_viz_hint">Hover or click any strand to inspect exact 5'→3' DNA bases, restriction enzyme scan, and hairpin secondary structure.</p>
+          </div>
+          <div class="pool-badges">
+            <span class="mini-badge badge-cyan" id="primer5-badge">5' ACGTCTGA</span>
+            <span class="mini-badge badge-teal" id="oligo-len-badge">— nt</span>
+            <span class="mini-badge badge-violet" id="primer3-badge">3' TGCTAGAC</span>
+          </div>
+        </div>
+        <div class="canvas-scroll">
+          <canvas id="pool-canvas" width="1100" height="320"></canvas>
+        </div>
+        <div class="oligo-inspector" id="oligo-inspector">
+          <div class="inspector-meta">
+            <strong id="insp-title">Oligo #0</strong>
+            <span class="insp-tag" id="insp-role">DATA</span>
+            <span id="insp-metrics"></span>
+          </div>
+          <div class="inspector-seq" id="insp-seq"></div>
+        </div>
+      </div>
+
+      <!-- CUSTOM RAW DNA QC SANDBOX -->
+      <details class="qc-sandbox">
+        <summary>
+          <span data-i18n="qc_sandbox_title">Custom Oligo Wet-Lab QC Bench (Test Homopolymers, EcoRI &amp; Hairpins)</span>
+        </summary>
+        <div class="qc-sandbox-body">
+          <div class="qc-input-row">
+            <input type="text" id="qc-seq-input" placeholder="Paste raw DNA sequence (A/C/G/T)..." spellcheck="false" />
+            <button type="button" class="btn btn-secondary" id="btn-qc-bad" data-i18n="btn_qc_bad">Load Defective Sample</button>
+            <button type="button" class="btn btn-primary" id="btn-qc-run" data-i18n="btn_qc_run">Analyze QC</button>
+          </div>
+          <div class="qc-result-box" id="qc-result-box"></div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SECTION 2: WET-LAB TIME MACHINE & SEQUENCING SIMULATOR -->
+    <section class="panel" id="sim-section">
+      <div class="panel-header">
+        <div>
+          <span class="step-badge badge-step-2">02</span>
+          <h2 data-i18n="sim_title">Wet-Lab Time Machine &amp; Sequencing Simulator</h2>
+          <p class="panel-desc" data-i18n="sim_desc">
+            Subject your synthesized DNA pool to centuries of Arrhenius depurination decay, PCR amplification bias, and Illumina or Nanopore sequencing errors — then test consensus &amp; XOR erasure recovery.
+          </p>
+        </div>
+        <div class="header-buttons">
+          <button type="button" class="btn btn-accent" id="btn-simulate">
+            <span data-i18n="btn_simulate">Run Wet-Lab Simulation</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="scenario-bar">
+        <span class="preset-caption" data-i18n="scenarios_label">Archival Scenarios:</span>
+        <div class="preset-chips" id="scenario-chips">
+          <button type="button" class="chip" data-years="0" data-temp="20" data-plat="illumina" data-cov="10" data-i18n="sc_fresh">Fresh Lab (0 yr)</button>
+          <button type="button" class="chip active" data-years="150" data-temp="20" data-plat="illumina" data-cov="10" data-i18n="sc_century">Century Vault (150 yr @ 20°C)</button>
+          <button type="button" class="chip" data-years="1000" data-temp="4" data-plat="nanopore" data-cov="12" data-i18n="sc_millennium">Millennium Cold (1000 yr @ 4°C, Nanopore)</button>
+          <button type="button" class="chip" data-years="55" data-temp="37" data-plat="illumina" data-cov="10" data-i18n="sc_heat">Tropical Stress (55 yr @ 37°C)</button>
+          <button type="button" class="chip" data-years="1000" data-temp="-20" data-plat="nanopore" data-cov="8" data-i18n="sc_cryo">Cryo Freezer (1000 yr @ -20°C)</button>
+        </div>
+      </div>
+
+      <div class="sim-controls-grid">
+        <div class="control-group">
+          <div class="control-header">
+            <label for="years-slider" data-i18n="years_label">Storage Duration</label>
+            <span class="value-badge" id="years-value">150 yr</span>
+          </div>
+          <input type="range" id="years-slider" min="0" max="1000" step="5" value="150" />
+          <div class="range-ticks"><span>0 yr</span><span>500 yr</span><span>1000 yr</span></div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="temp-slider" data-i18n="temp_label">Storage Temperature</label>
+            <span class="value-badge" id="temp-value">20°C</span>
+          </div>
+          <input type="range" id="temp-slider" min="-20" max="37" step="1" value="20" />
+          <div class="temp-quick-row">
+            <button type="button" class="mini-btn" data-temp="-80">-80°C</button>
+            <button type="button" class="mini-btn" data-temp="-20">-20°C</button>
+            <button type="button" class="mini-btn" data-temp="4">4°C</button>
+            <button type="button" class="mini-btn active" data-temp="20">20°C</button>
+            <button type="button" class="mini-btn" data-temp="37">37°C</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label data-i18n="platform_label">Sequencing Platform</label>
+            <span class="value-badge" id="platform-rate-badge">Sub 0.8%</span>
+          </div>
+          <div class="segmented" id="platform-selector">
+            <button type="button" class="seg-btn active" data-platform="illumina">Illumina SBS</button>
+            <button type="button" class="seg-btn" data-platform="nanopore">Oxford Nanopore</button>
+          </div>
+          <p class="micro-note" id="platform-note" data-i18n="plat_note_illumina">Substitution-dominated high-accuracy short reads</p>
+        </div>
+
+        <div class="control-group">
+          <div class="control-header">
+            <label for="cov-slider" data-i18n="cov_label">Sequencing Coverage Depth</label>
+            <span class="value-badge" id="cov-value">10×</span>
+          </div>
+          <input type="range" id="cov-slider" min="3" max="20" step="1" value="10" />
+          <div class="seed-row">
+            <label for="seed-input" data-i18n="seed_label">Seed</label>
+            <input type="number" id="seed-input" value="42" min="0" max="999999" />
+            <button type="button" class="mini-btn" id="btn-rand-seed" data-i18n="btn_rand_seed">Randomize</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIVE ANIMATED CHANNEL VISUALIZER -->
+      <div class="canvas-card sim-canvas-card">
+        <div class="canvas-topbar">
+          <div>
+            <h3 data-i18n="sim_viz_title">Live Aging, Sequencing &amp; XOR Fountain Recovery Stream</h3>
+            <p class="canvas-hint" data-i18n="sim_viz_hint">Animated wet-lab pool fate: crimson strands dropped during aging; glowing teal arcs show XOR parity oligos mathematically reconstructing missing data strands.</p>
+          </div>
+          <div class="sim-legend">
+            <span class="dot-item"><i class="dot dot-intact"></i><span data-i18n="leg_intact">Intact / Repaired</span></span>
+            <span class="dot-item"><i class="dot dot-parity-rec"></i><span data-i18n="leg_parity_rec">Parity-Recovered</span></span>
+            <span class="dot-item"><i class="dot dot-parity"></i><span data-i18n="leg_parity">Parity Strand</span></span>
+            <span class="dot-item"><i class="dot dot-dropped"></i><span data-i18n="leg_dropped">Dropped / Lost</span></span>
+          </div>
+        </div>
+        <div class="canvas-scroll">
+          <canvas id="sim-canvas" width="1100" height="310"></canvas>
+        </div>
+      </div>
+
+      <!-- SIMULATION METRICS -->
+      <div class="kpi-grid kpi-6">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="sim_kpi_hl">Arrhenius Half-Life (t½)</span>
+          <strong class="kpi-val" id="sim-kpi-hl">—</strong>
+          <span class="kpi-sub" id="sim-kpi-surv-p">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="sim_kpi_surv">Surviving Oligos</span>
+          <strong class="kpi-val" id="sim-kpi-surv">—</strong>
+          <span class="kpi-sub" id="sim-kpi-surv-sub">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="sim_kpi_reads">Sequenced Reads</span>
+          <strong class="kpi-val" id="sim-kpi-reads">—</strong>
+          <span class="kpi-sub" id="sim-kpi-bases">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="sim_kpi_corr">Corrupted Bases</span>
+          <strong class="kpi-val accent-rose" id="sim-kpi-corr">—</strong>
+          <span class="kpi-sub" data-i18n="sim_kpi_corr_sub">Deamination + Seq errors</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="sim_kpi_rep">Consensus-Repaired</span>
+          <strong class="kpi-val accent-cyan" id="sim-kpi-rep">—</strong>
+          <span class="kpi-sub" id="sim-kpi-rep-sub">—</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="sim_kpi_par">Parity-Recovered Oligos</span>
+          <strong class="kpi-val accent-teal" id="sim-kpi-par">—</strong>
+          <span class="kpi-sub" id="sim-kpi-par-sub">GF(2) XOR Erasure</span>
+        </div>
+      </div>
+
+      <!-- CRC-32 RECOVERY VERDICT BANNER -->
+      <div class="verdict-card" id="verdict-card">
+        <div class="verdict-header">
+          <div class="verdict-status">
+            <span class="verdict-icon" id="verdict-icon">●</span>
+            <div>
+              <h3 id="verdict-title">—</h3>
+              <p id="verdict-sub">—</p>
+            </div>
+          </div>
+          <div class="crc-chips">
+            <span class="crc-chip"><span data-i18n="crc_exp">Expected CRC-32</span>: <code id="crc-expected">—</code></span>
+            <span class="crc-chip"><span data-i18n="crc_act">Recovered CRC-32</span>: <code id="crc-actual">—</code></span>
+          </div>
+        </div>
+        <div class="recovered-output-wrap">
+          <div class="recovered-label" data-i18n="recovered_label">Recovered Digital Payload:</div>
+          <pre class="recovered-output" id="recovered-output">—</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>
+      <strong>HelixFS</strong> — Bio-Constrained DNA Data Storage Codec &amp; Wet-Lab Simulator ·
+      <span data-i18n="footer_note">Zero-dependency Python 3.10+ Bioinformatics Laboratory · MIT License © 2026 Muhammed Emir Esti</span>
+    </p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
