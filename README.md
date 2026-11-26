@@ -1,5 +1,7 @@
 # HelixFS
 
+[![Live Demo](https://img.shields.io/badge/▶_Live_Demo-emiresti.github.io/helixfs-34d399?style=for-the-badge&labelColor=0b1022)](https://emiresti.github.io/helixfs/) [![CI](https://github.com/emiresti/helixfs/actions/workflows/ci.yml/badge.svg)](https://github.com/emiresti/helixfs/actions/workflows/ci.yml)
+
 **Bio-Constrained DNA Data Storage Codec & Wet-Lab Aging / Sequencing Simulator**
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-38bdf8.svg)](https://www.python.org/)
